@@ -59,14 +59,11 @@ def creative():
     man.sort(key=lambda m: feat.index(m['slug']) if m['slug'] in feat else 99)
     out = []
     for m in man:
-        d = base64.b64encode(open(root + '/shared/creative/web/' + m['slug'] + '.webp', 'rb').read()).decode()
-        PAY[m['slug']] = 'data:image/webp;base64,' + d
         t = H.escape(m['title'], quote=True); n = H.escape(m['note'], quote=True)
-        out.append('<button type="button" class="cw" data-c="%s" data-t="%s" data-note="%s" aria-label="View %s"><img data-i="%s" width="%d" height="%d" alt="%s – %s" loading="lazy" decoding="async" fetchpriority="low" draggable="false"><span class="cap">%s</span></button>' % (m['cat'], t, n, t, m['slug'], m['w'], m['h'], t, n, t))
+        out.append('<button type="button" class="cw" data-c="%s" data-t="%s" data-note="%s" aria-label="View %s"><img src="shared/creative/web/%s.webp" width="%d" height="%d" alt="%s – %s" loading="lazy" decoding="async" fetchpriority="low" draggable="false"><span class="cap">%s</span></button>' % (m['cat'], t, n, t, m['slug'], m['w'], m['h'], t, n, t))
     return ''.join(out)
 src = src.replace('{{CREATIVE_GRID}}', creative())
 import json as _j
-src = src.replace('</body>', '<script>(()=>{const M=' + _j.dumps(PAY) + ';document.querySelectorAll("img[data-i]").forEach(i=>{i.src=M[i.dataset.i]})})()</script>\n</body>')
 import glob
 for i, p in enumerate(sorted(glob.glob(root + '/shared/web/myccs/*.webp')), 1):
     src = src.replace('{{MYCCS_%d}}' % i, base64.b64encode(open(p, 'rb').read()).decode())
