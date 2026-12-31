@@ -93,3 +93,5 @@ main :is(p,li,h1,h2,h3,h4,a,span,time){overflow-wrap:break-word}.grid>*,.yl>*,.c
 .pv-note{position:absolute;left:0;right:0;bottom:0;margin:0;padding:.55rem .9rem;font:.75rem var(--m);color:var(--muted);background:var(--bg);border-top:1px solid var(--border)}.pv-view:has(.pv-note) .pv-if{height:calc(100% - 2.6rem)}
 #cpause{display:inline-grid;place-items:center;min-width:44px;min-height:44px}
 @media(forced-colors:active){.seg button.on,.cfl button.on,.burger[aria-expanded=true]{outline:2px solid Highlight;outline-offset:-2px}.cw,.card,.ct{border:1px solid CanvasText}a{text-decoration:underline}}
+
+.ct .id::before{content:"ID "}.vf[aria-label^=Verify]::before{content:"\2039  verify  \203A"}.vf[data-cert]::before{content:"\2039  view  \203A"}
