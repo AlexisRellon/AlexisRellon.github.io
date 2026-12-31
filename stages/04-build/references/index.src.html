@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alexis John L. Rellon — QA Engineer & Full-Stack Developer</title>
+<meta name="description" content="Alexis John L. Rellon, CAIP — QA engineer and full-stack developer building reliable solutions for real people.">
+<meta name="theme-color" content="#013a63">
+<style>
+@font-face{font-family:Sora;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,{{SORA}}) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,{{INTER}}) format("woff2")}
+:root{--ok:#3ddc84;--scrim:rgba(0,0,0,.55);--bg:#fff;--surface:#f3f7fb;--text:#0b1620;--muted:#4a5b6a;--blue:#014f86;--accent:#014f86;--border:#dbe5ee;--cta:#000;--cta-t:#fff;--logo:url(data:image/png;base64,{{LOGO}});
+--h:Sora,system-ui,-apple-system,"Segoe UI",sans-serif;--b:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--m:"JetBrains Mono",ui-monospace,Consolas,monospace}
+[data-theme=dark]{--bg:#0a121a;--surface:#0f1d2a;--text:#eaf2f8;--muted:#9db1c2;--blue:#013a63;--accent:#5aa9e6;--border:#1b3144;--cta:#fff;--cta-t:#000;--logo:url(data:image/png;base64,{{LOGOW}})}
+{{THEME_CSS}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--bg);color:var(--text);font:400 .98rem/1.65 var(--b);transition:background .2s,color .2s}
+h1,h2,h3{font-family:var(--h);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cta);color:var(--cta-t);padding:8px 12px;border-radius:8px;z-index:99}.skip:focus{left:8px}
+#bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
+/* shell: sidebar + column */
+.shell{display:grid;grid-template-columns:230px minmax(0,720px);gap:3rem;justify-content:center;padding:0 1.25rem}
+aside{position:sticky;top:0;height:100vh;padding:2.5rem 0;display:flex;flex-direction:column;gap:1.5rem;font:.85rem var(--m)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--text);font:700 .95rem var(--h)}
+.logo{width:36px;height:27px;background:var(--logo) center/contain no-repeat;flex:none}
+aside nav{display:flex;flex-direction:column;gap:.35rem}
+aside nav a{color:var(--muted);text-decoration:none;padding:.2rem 0;transition:color .2s,transform .2s}
+aside nav a:hover,aside nav a.on{color:var(--text);transform:translateX(4px)}
+aside nav a.on::before{content:"› ";color:var(--accent)}
+.side-b{margin-top:auto;display:flex;flex-direction:column;gap:.8rem;color:var(--muted)}
+.side-b a{color:var(--text);text-decoration:none;word-break:break-all}
+.kb{font:.75rem var(--m);color:var(--muted);background:none;border:1px solid var(--border);border-radius:6px;min-height:44px;padding:.4rem .8rem;cursor:pointer}.kb:hover{border-color:var(--accent)}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+#tt{background:none;border:1px solid var(--border);color:var(--text);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1rem;transition:transform .3s,border-color .2s}#tt:hover{border-color:var(--accent);transform:rotate(25deg)}
+main{padding:2.5rem 0 4rem;min-width:0}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr);gap:0}aside,aside nav{min-width:0}html,body{overflow-x:hidden}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--border);padding-left:0}
+aside{position:sticky;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:.7rem 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:50;margin:0 -1.25rem;padding-inline:1.25rem}
+aside nav{flex-direction:row;flex-wrap:wrap;gap:.2rem .9rem;order:3;flex-basis:100%}aside nav a:hover,aside nav a.on{transform:none}aside nav a.on::before{content:""}
+.side-b{margin:0 0 0 auto;flex-direction:row;align-items:center}.side-b .em,.side-b .note,.brand span{display:none}main{padding-top:1.5rem}}
+.label{font:.8rem var(--m);color:var(--muted);display:flex;justify-content:space-between;margin:5rem 0 1.25rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}.label a{color:var(--muted);text-decoration:none}.label a:hover{color:var(--accent)}
+/* hero */
+.hero{display:grid;grid-template-columns:150px 1fr;gap:1.75rem;align-items:start}
+.avatar{width:150px;height:150px;border-radius:20px;background:linear-gradient(160deg,var(--blue),color-mix(in srgb,var(--blue) 30%,var(--bg)));display:grid;place-items:center;font:700 3rem var(--h);color:#fff;position:relative;overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%}.avatar::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.25),transparent 60%)}
+@media(max-width:560px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(2rem,5vw,2.6rem);margin-bottom:.25rem;font-family:var(--m);font-weight:700;letter-spacing:-.04em}
+.tag{font:700 1.15rem var(--h);margin:.4rem 0 .8rem}
+.hero p{color:var(--muted);margin-bottom:.7rem}
+.soc{display:flex;flex-wrap:wrap;gap:1.1rem;font:.85rem var(--m);margin-top:1rem}.soc a{color:var(--text);text-decoration:none;border-bottom:1px dashed var(--border);transition:.2s}.soc a:hover{color:var(--accent);border-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:2.5rem 0 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{padding:1rem 1rem 1rem 0}.stat+.stat{border-left:1px solid var(--border);padding-left:1rem}
+.stat b{display:block;font:700 1.6rem var(--m)}.stat span{font:.75rem var(--m);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.avail{margin-top:1.5rem;font:.8rem var(--m);color:var(--muted)}.avail::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:.5rem;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+/* about cards */
+.grid{display:grid;gap:.9rem}.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.2rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 28px -14px color-mix(in srgb,var(--accent) 60%,transparent)}
+.card h3{font-size:1.02rem;margin-bottom:.4rem}.card p{color:var(--muted);font-size:.9rem}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0 0;padding:0;list-style:none}
+.tags li,.chips li{font:.75rem var(--m);border:1px solid var(--border);border-radius:6px;padding:.15rem .5rem;color:var(--muted);transition:.2s}
+.card:hover .tags li,.chips li:hover{border-color:var(--accent);color:var(--accent)}
+.links{display:flex;gap:1rem;margin-top:.8rem;font:.78rem var(--m)}
+.badge{font:.75rem var(--m);color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.05rem .5rem;margin-left:.4rem;vertical-align:middle}
+.car{position:relative;height:540px;overflow:hidden;touch-action:pan-y;outline:none}
+.slide{position:absolute;left:50%;top:10px;width:min(360px,78%);transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .4s;cursor:pointer;overflow:hidden}
+.slide:hover{box-shadow:none}
+.slide .shot{display:block;width:calc(100% + 2.4rem);margin:-1.2rem -1.2rem 1rem;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--border)}
+.slide .ph{display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--surface));font:700 2.6rem var(--h);color:#fff}
+.slide:not(.act)>:not(.shot){opacity:.5}
+.cnav{display:flex;justify-content:center;align-items:center;gap:1rem;margin-top:.5rem}.cnav .ghost{padding:.4rem 1rem;min-height:44px;min-width:44px}
+.more{margin-top:1rem;color:var(--muted);font-size:.88rem}
+/* experience rows */
+.rows>div{display:grid;grid-template-columns:90px 1fr auto;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--border);transition:padding .2s}
+.rows>div:hover{padding-left:.5rem}
+.rows time{font:.78rem var(--m);color:var(--muted)}.rows b{font:700 1rem var(--h);color:var(--text)}.rows .org{color:var(--muted);text-align:right;font-size:.88rem}
+.rows p{grid-column:2/4;color:var(--muted);font-size:.88rem;margin-top:-.4rem}
+@media(max-width:560px){.rows>div{grid-template-columns:1fr}.rows .org{text-align:left}.rows p{grid-column:1}}
+.sub{font:.75rem var(--m);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:2rem 0 .7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}
+/* blog */
+.post{display:block;text-decoration:none;color:inherit;padding:.9rem 0;border-bottom:1px solid var(--border)}
+.post .t{display:flex;justify-content:space-between;gap:1rem;font-family:var(--h);font-weight:700}.post time{font:.75rem var(--m);color:var(--muted);font-weight:400}.post p{color:var(--muted);font-size:.88rem}.post:hover .t span{color:var(--accent)}
+.empty{color:var(--muted);border:1px dashed var(--border);border-radius:14px;padding:1.5rem;text-align:center;font:.85rem var(--m)}
+.md h1{font-size:1.9rem;margin:1rem 0}.md h2{font-size:1.3rem;margin:1.8rem 0 .6rem}.md p,.md ul,.md ol,.md pre,.md blockquote{margin-bottom:1rem}.md ul,.md ol{padding-left:1.4rem}
+.md code{font:.88em var(--m);background:var(--surface);padding:.1em .35em;border-radius:5px}
+.md pre{background:var(--surface);border:1px solid var(--border);padding:1rem;border-radius:12px;overflow:auto}.md pre code{background:none;padding:0}
+.md blockquote{border-left:3px solid var(--accent);padding-left:1rem;color:var(--muted)}
+/* contact */
+.pill{display:inline-flex;align-items:center;gap:.7rem;background:var(--cta);color:var(--cta-t);padding:.7rem .7rem .7rem 1.3rem;border-radius:999px;text-decoration:none;font:700 .95rem var(--h);transition:padding .25s;border:0;cursor:pointer}
+.pill i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--cta-t);color:var(--cta);font-style:normal;transition:transform .25s}
+.pill:hover{padding-left:1.7rem}.pill:hover i{transform:translateX(4px)}
+.ghost{background:none;color:var(--text);padding:.7rem 1.2rem;border:1px solid var(--border);border-radius:999px;font:700 .95rem var(--h);cursor:pointer;transition:border-color .2s}.ghost:hover{border-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+footer{margin-top:5rem;padding-top:1.2rem;border-top:1px solid var(--border);color:var(--muted);font:.78rem var(--m)}
+/* palette + toast */
+#pal{position:fixed;inset:0;background:var(--scrim);display:grid;place-items:start center;padding-top:15vh;z-index:80}#pal>div{width:min(520px,92vw);background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden}#pal input{width:100%;border:0;border-bottom:1px solid var(--border);background:none;color:var(--text);font:1rem var(--b);padding:1rem}#pal input:focus{outline:none}#pal ul{list-style:none;margin:0;padding:.4rem;max-height:50vh;overflow:auto}#pal li{padding:.55rem .8rem;border-radius:8px;cursor:pointer;font-size:.92rem}#pal li.sel{background:var(--surface);color:var(--accent)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);background:var(--cta);color:var(--cta-t);padding:.5rem 1.1rem;border-radius:999px;font:.82rem var(--m);transition:transform .3s;z-index:70}#toast.on{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+[hidden]{display:none!important}
+@media(max-width:900px){.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--border);padding-left:0}.hero p,.tag,h1{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+@media print{aside,#bar,#toast{display:none}.shell{display:block}body{background:#fff;color:#000}#projects,#blog,#contact{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="bar"></div>
+<div class="shell">
+<aside>
+<a class="brand" href="#top"><span class="logo" role="img" aria-label="AR logo"></span><span>Alexis Rellon</span></a>
+<nav id="links" aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#resume">Experience</a><a href="#certs">Certifications</a><a href="#blog">Blog</a><a href="#contact">Contact</a></nav>
+<div class="side-b">
+<div class="row2"><span class="note">Command menu</span><button class="kb" id="kb" aria-label="Open command menu">Ctrl K</button></div>
+<div class="row2"><span class="note">Theme</span><button id="tt" aria-label="Toggle theme" title="Toggle theme">☾</button></div>
+<span class="note">For work and collabs, reach me at</span>
+<a class="em" href="mailto:alexisrellon.dev@gmail.com">alexisrellon.dev@gmail.com</a>
+</div>
+</aside>
+
+<main id="main">
+<div id="home">
+<section id="about" class="hero">
+<div class="avatar" id="av"><img alt="Portrait of Alexis Rellon" src="data:image/webp;base64,{{PORT}}"></div>
+<div>
+<h1 id="nm" aria-label="Alexis Rellon">Alexis Rellon</h1>
+<p class="tag">Building reliable solutions for real people.</p>
+<p>QA engineer and full-stack developer. I build and test secure software, with a focus on AI integration.</p>
+<p>CS (Software Engineering) graduate from LPU–Cavite (Aug 2026), Certified AI Professional (CAIP), and Best Thesis Nominee for AGAILA.</p>
+<div class="soc"><a href="https://github.com/AlexisRellon" target="_blank" rel="noopener">github ↗</a><a href="https://linkedin.com/in/alexis-john-rellon-caip-clssyb-8b2785327" target="_blank" rel="noopener">linkedin ↗</a><a href="mailto:alexisrellon.dev@gmail.com">email ↗</a></div>
+</div>
+</section>
+<div class="stats">
+<div class="stat"><b data-n="50" data-s="+">50+</b><span>E2E / SIT test cases</span></div>
+<div class="stat"><b data-n="55">55</b><span>contractors in ASIP directory</span></div>
+<div class="stat"><b data-n="1964">1,964</b><span>search impressions · 3 mo</span></div>
+</div>
+<p class="avail">Open to QA, full-stack and internship roles · Imus, Cavite · Remote OK</p>
+
+<div class="grid g3 rv" style="margin-top:2rem">
+<article class="card"><h3>QA &amp; Testing</h3><p>Playwright, Pytest, Jest, ISO/IEC 25010.</p></article>
+<article class="card"><h3>Full-stack</h3><p>React, Next.js, Nuxt, Laravel, FastAPI.</p></article>
+<article class="card"><h3>Security &amp; AI</h3><p>CodeQL, Snyk, zero-shot NLP, MCP.</p></article>
+</div>
+
+<div class="label" role="heading" aria-level="2"><span>01 — projects</span><a href="https://github.com/AlexisRellon" target="_blank" rel="noopener">all projects →</a></div>
+<section id="projects"><div class="car" id="car" tabindex="0" aria-roledescription="carousel" aria-label="Projects">
+<article class="slide card"><img class="shot" alt="AGAILA screenshot" src="data:image/jpeg;base64,{{AGAILA}}"><h3>AGAILA <span class="badge">Best Thesis Nominee</span></h3><p>Real-time hazard mapping that classifies multilingual (English–Filipino) RSS feeds and citizen reports using zero-shot classification and Geo-NER (0.831 F1). 99% automated / 98% manual test pass rate.</p><ul class="tags"><li>React PWA</li><li>FastAPI</li><li>PostGIS</li><li>Supabase</li></ul><div class="links"><a href="https://github.com/AlexisRellon/AGAILA" target="_blank" rel="noopener">GitHub ↗</a><a href="https://agaila-ph.vercel.app/" target="_blank" rel="noopener">Live ↗</a></div></article>
+<article class="slide card"><div class="shot ph">TW</div><h3>TestWeave</h3><p>Open-source CLI, git hook and MCP server that keeps QA documentation (test-truth.md) in sync with source code.</p><ul class="tags"><li>CLI</li><li>MCP</li><li>QA</li></ul><div class="links"><a href="https://github.com/AlexisRellon/TestWeave" target="_blank" rel="noopener">GitHub ↗</a></div></article>
+<article class="slide card"><img class="shot" alt="ASIP screenshot" src="data:image/jpeg;base64,{{ASIP}}"><h3>ASIP Inc. platform</h3><p>National directory of 55 solar contractors with a searchable map. 1,964 impressions and 117 organic clicks within 3 months, with top-5 rankings.</p><ul class="tags"><li>Full-stack</li><li>SEO</li><li>Maps</li></ul><div class="links"><a href="https://asipinc.net" target="_blank" rel="noopener">asipinc.net ↗</a></div></article>
+<article class="slide card"><img class="shot" alt="Ae.creatives screenshot" src="data:image/jpeg;base64,{{AECR}}"><h3>Ae.creatives</h3><p>Studio portfolio with a request-a-quote funnel, email automation and spam protection.</p><ul class="tags"><li>Next.js</li><li>TypeScript</li><li>GSAP</li></ul><div class="links"><a href="https://aecreatives.vercel.app" target="_blank" rel="noopener">Live ↗</a></div></article>
+<article class="slide card"><div class="shot ph">JH</div><h3>JunkHop</h3><p>Community waste-management platform linking residents, junkshops and recycling merchants, with barangay RBAC verification.</p><ul class="tags"><li>Nuxt</li><li>Laravel</li><li>Docker</li></ul></article>
+</div>
+<div class="cnav"><button class="ghost" id="cprev" aria-label="Previous project">←</button><span id="cnt" class="note"></span><button class="ghost" id="cnext" aria-label="Next project">→</button></div>
+<p class="more">More: <a href="https://github.com/AlexisRellon/Password-Generator" target="_blank" rel="noopener">Password-Generator</a> · <a href="https://github.com/AlexisRellon/CipherWatch" target="_blank" rel="noopener">CipherWatch</a> · <a href="https://github.com/AlexisRellon/MAissenger" target="_blank" rel="noopener">MAissenger</a> · <a href="https://github.com/AlexisRellon/Recognito" target="_blank" rel="noopener">Recognito</a> · <a href="https://github.com/AlexisRellon/Expert-System" target="_blank" rel="noopener">Expert-System</a> · <a href="https://github.com/AlexisRellon/Sentimental-analysis" target="_blank" rel="noopener">Sentimental-analysis</a></p>
+</section>
+
+<div class="label" role="heading" aria-level="2"><span>02 — experience</span><span>full history ↓</span></div>
+<section id="resume">
+<div class="rows">
+<div class="rv"><time>2026</time><b>Co-Founder &amp; CTO</b><span class="org">VeloBuild</span><p>Nonprofit shipping free web, mobile and desktop software (incl. MyCCS) and CI/CD for schools and nonprofits.</p></div>
+<div class="rv"><time>2026</time><b>Freelance Web Dev &amp; UI/UX</b><span class="org">Ae.creatives</span><p>Next.js, TypeScript, Tailwind, GSAP; request-a-quote funnel; 155 Google Business impressions at launch.</p></div>
+<div class="rv"><time>2026</time><b>Freelance Full-Stack Dev</b><span class="org">ASIP Inc.</span><p>National directory, member map and contractor applications; top-5 rankings via technical SEO.</p></div>
+<div class="rv"><time>2025</time><b>QA Intern</b><span class="org">NOAH Business Applications</span><p>Validated BRTS workflows, logged 15+ defects, authored the RESB Module User Guide.</p></div>
+<div class="rv"><time>2022</time><b>BS Computer Science (SE)</b><span class="org">LPU–Cavite</span><p>Graduated Aug 2026 · Best Thesis Nominee · Best Presenter, Software Engineering.</p></div>
+</div>
+<p class="sub">Stack</p>
+<ul class="chips"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>React</li><li>Next.js</li><li>Nuxt</li><li>Laravel</li><li>FastAPI</li><li>Tailwind</li><li>GSAP</li><li>Playwright</li><li>Pytest</li><li>Jest</li><li>CodeQL</li><li>Snyk</li><li>Supabase</li><li>Redis</li><li>Docker</li><li>Vercel</li><li>AWS</li><li>MCP</li><li>Ollama</li><li>Figma</li></ul>
+</section>
+
+<div class="label" role="heading" aria-level="2"><span>03 — certifications</span></div>
+<section id="certs" class="grid g3">
+<article class="card rv"><h3>CAIP</h3><p>Certified AI Professional<br>East West Intl. Educational Specialists · 2026</p></article>
+<article class="card rv"><h3>Anthropic</h3><p>Agent Skills · MCP · AI Fluency<br>2026</p></article>
+<article class="card rv"><h3>Lean Six Sigma</h3><p>Yellow Belt (Udemy) · White Belt (Six Sigma PH)<br>2025</p></article>
+<article class="card rv"><h3>Cisco</h3><p>Introduction to Modern AI · Networking Basics<br>2025</p></article>
+<article class="card rv"><h3>SAP Business One</h3><p>Erudite Academy<br>2024</p></article>
+</section>
+
+<div class="label" role="heading" aria-level="2"><span>04 — blog</span><span>all posts →</span></div>
+<section id="blog"><div id="posts"></div></section>
+
+<div class="label" role="heading" aria-level="2"><span>05 — contact</span></div>
+<section id="contact">
+<h2 style="font-size:1.6rem">Let's build something reliable.</h2>
+<p style="color:var(--muted);margin-top:.5rem">Open to QA, full-stack and internship roles; remote OK.</p>
+<div class="btns"><a class="pill" href="mailto:alexisrellon.dev@gmail.com">Email me <i aria-hidden="true">→</i></a><button class="ghost" id="cp">Copy email</button></div>
+</section>
+</div>
+
+<section id="post" hidden><p style="font:.85rem var(--m)"><a href="#blog">← back to blog</a></p><article id="pbody" class="md"></article></section>
+<footer>© 2026 Alexis John L. Rellon · Imus, Cavite, PH</footer>
+</main>
+</div>
+
+<div id="pal" hidden role="dialog" aria-modal="true" aria-label="Command menu"><div><input id="pq" placeholder="Go to… or run an action" aria-label="Command"><ul id="pl"></ul></div></div>
+<div id="toast" role="status"></div>
+
+<!-- BLOG POSTS: add one <script type="text/markdown" class="post-src"> block per post, following shared/blog/_template.md -->
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// theme (dark default)
+const root=document.documentElement,tt=$("#tt");
+const setT=t=>{root.dataset.theme=t;tt.textContent=t==="dark"?"☀":"☾";$('meta[name=theme-color]').content=t==="dark"?"#013a63":"#014f86"};
+const KEY="theme-{{KEY}}";setT(localStorage.getItem(KEY)||"{{DEF}}");
+tt.onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark";localStorage.setItem(KEY,t);setT(t)};
+// text scramble on name
+(()=>{const el=$("#nm"),final="Alexis Rellon",FX="{{FX}}";if(rm)return;
+if(FX==="scramble"){const G="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/";let f=0;
+const id=setInterval(()=>{f++;el.textContent=[...final].map((c,i)=>c===" "||f>i*2+6?c:G[Math.floor(Math.random()*G.length)]).join("");if(f>final.length*2+6){el.textContent=final;clearInterval(id)}},40);return}
+el.innerHTML=final.split(" ").map(w=>'<span style="display:inline-block;'+(FX==="mask"?"overflow:hidden;vertical-align:top;padding-bottom:.12em":"")+'"><span class="wi" style="display:inline-block">'+w+"</span></span>").join(" ");
+$$(".wi",el).forEach((s,i)=>{const from=FX==="mask"?{transform:"translateY(110%)"}:FX==="blur"?{opacity:0,filter:"blur(12px)"}:{opacity:0,transform:"translateY(.6em) rotate(5deg)"};
+s.animate([from,{transform:"none",opacity:1,filter:"blur(0)"}],{duration:750,delay:150+i*140,easing:"cubic-bezier(.22,1,.36,1)",fill:"backwards"})})})();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+const reveal=()=>$$(".rv:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+// count-up
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||"";
+if(rm){el.textContent=n.toLocaleString()+s;return}const t0=performance.now();(function f(t){const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString()+s;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+$$("[data-n]").forEach(el=>cio.observe(el));
+// progress + active nav
+const bar=$("#bar"),secs=["about","projects","resume","certs","blog","contact"].map(id=>$("#"+id)),links=$$("#links a");
+addEventListener("scroll",()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+let cur="";secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight/2)cur=s.id});links.forEach(a=>a.classList.toggle("on",a.hash==="#"+cur))},{passive:true});
+// carousel
+(()=>{const c=$("#car"),sl=$$(".slide",c),n=sl.length;let a=0,sx=null;
+const lay=()=>{const step=Math.min(c.clientWidth*.34,300);sl.forEach((el,i)=>{const o=i-a,abs=Math.abs(o);el.classList.toggle("act",o===0);el.style.zIndex=10-abs;el.style.opacity=abs>1?0:1;el.style.pointerEvents=abs>1?"none":"auto";
+el.style.transform="translateX(calc(-50% + "+(o*step)+"px)) translateY("+(abs*18)+"px) rotate("+(o*6)+"deg) scale("+(1-.07*Math.min(abs,2))+")";el.setAttribute("aria-hidden",o!==0);$$("a",el).forEach(x=>x.tabIndex=o===0?0:-1)});$("#cnt").textContent=(a+1)+" / "+n};
+const go=i=>{a=Math.max(0,Math.min(n-1,i));lay()};
+$("#cprev").onclick=()=>go(a-1);$("#cnext").onclick=()=>go(a+1);
+sl.forEach((el,i)=>el.addEventListener("click",e=>{if(i!==a){e.preventDefault();go(i)}}));
+c.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(a-1);if(e.key==="ArrowRight")go(a+1)});
+c.addEventListener("pointerdown",e=>{sx=e.clientX});addEventListener("pointerup",e=>{if(sx===null)return;const d=e.clientX-sx;sx=null;if(Math.abs(d)>50)go(a+(d<0?1:-1))});
+addEventListener("resize",lay);lay()})();
+// avatar glow
+const av=$("#av");if(!rm)av.addEventListener("pointermove",e=>{const r=av.getBoundingClientRect();av.style.setProperty("--mx",(e.clientX-r.left)+"px");av.style.setProperty("--my",(e.clientY-r.top)+"px")});
+// toast + copy
+const toast=$("#toast");let tm;const say=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>toast.classList.remove("on"),1800)};
+$("#cp").onclick=()=>navigator.clipboard.writeText("alexisrellon.dev@gmail.com").then(()=>say("Email copied"),()=>say("alexisrellon.dev@gmail.com"));
+// command palette
+const pal=$("#pal"),pq=$("#pq"),pl2=$("#pl");let sel=0,cur=[];
+const cmds=[["About","#about"],["Projects","#projects"],["Experience","#resume"],["Certifications","#certs"],["Blog","#blog"],["Contact","#contact"],["Toggle theme",()=>tt.click()],["Copy email",()=>$("#cp").click()],["Open GitHub",()=>open("https://github.com/AlexisRellon","_blank","noopener")]];
+const draw=()=>{const q=pq.value.toLowerCase();cur=cmds.filter(c=>c[0].toLowerCase().includes(q));sel=Math.min(sel,Math.max(cur.length-1,0));pl2.innerHTML=cur.map((c,i)=>"<li"+(i===sel?' class="sel"':"")+' data-i="'+i+'">'+c[0]+"</li>").join("")};
+let prev=null;const closeP=()=>{pal.hidden=true;prev&&prev.focus()},openP=()=>{prev=document.activeElement;pal.hidden=false;pq.value="";sel=0;draw();pq.focus()};
+const run=i=>{const c=cur[i];if(!c)return;closeP();typeof c[1]==="function"?c[1]():(location.hash=c[1])};
+$("#kb").onclick=openP;pq.oninput=()=>{sel=0;draw()};pl2.onclick=e=>{const li=e.target.closest("li");if(li)run(+li.dataset.i)};pal.onclick=e=>{if(e.target===pal)closeP()};
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal.hidden?openP():closeP()}else if(!pal.hidden){if(e.key==="Tab"){e.preventDefault();pq.focus()}else if(e.key==="Escape")closeP();else if(e.key==="ArrowDown"){sel=Math.min(sel+1,cur.length-1);draw();e.preventDefault()}else if(e.key==="ArrowUp"){sel=Math.max(sel-1,0);draw();e.preventDefault()}else if(e.key==="Enter")run(sel)}});
+// markdown parser
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const inl=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>")
+.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+|#[^)\s]*)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+function md(src){const L=src.replace(/\r/g,"").split("\n"),o=[];let i=0;
+while(i<L.length){const l=L[i];
+if(/^```/.test(l)){const b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;o.push("<pre><code>"+esc(b.join("\n"))+"</code></pre>");continue}
+let m;if(m=l.match(/^(#{1,3})\s+(.*)/)){o.push(`<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`);i++;continue}
+if(/^>\s?/.test(l)){const b=[];while(i<L.length&&/^>\s?/.test(L[i]))b.push(L[i++].replace(/^>\s?/,""));o.push("<blockquote>"+inl(b.join(" "))+"</blockquote>");continue}
+if(/^\s*[-*]\s+/.test(l)){const b=[];while(i<L.length&&/^\s*[-*]\s+/.test(L[i]))b.push("<li>"+inl(L[i++].replace(/^\s*[-*]\s+/,""))+"</li>");o.push("<ul>"+b.join("")+"</ul>");continue}
+if(/^\s*\d+\.\s+/.test(l)){const b=[];while(i<L.length&&/^\s*\d+\.\s+/.test(L[i]))b.push("<li>"+inl(L[i++].replace(/^\s*\d+\.\s+/,""))+"</li>");o.push("<ol>"+b.join("")+"</ol>");continue}
+if(!l.trim()){i++;continue}
+const b=[];while(i<L.length&&L[i].trim()&&!/^(```|#{1,3}\s|>|\s*[-*]\s|\s*\d+\.\s)/.test(L[i]))b.push(L[i++]);o.push("<p>"+inl(b.join(" "))+"</p>")}
+return o.join("\n")}
+function front(t){const m=t.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);if(!m)return{meta:{},body:t};const meta={};
+m[1].split("\n").forEach(r=>{const k=r.match(/^(\w+):\s*(.*)$/);if(k)meta[k[1]]=k[2].trim()});
+if(meta.tags)meta.tags=meta.tags.replace(/^\[|\]$/g,"").split(",").map(s=>s.trim()).filter(Boolean);meta.draft=meta.draft==="true";return{meta,body:m[2]}}
+// blog
+const posts=$$("script.post-src").map(s=>front(s.textContent.trim())).filter(p=>p.meta.slug&&!p.meta.draft).sort((a,b)=>(b.meta.date||"").localeCompare(a.meta.date||""));
+$("#posts").innerHTML=posts.length?posts.map(p=>`<a class="post rv" href="#/blog/${esc(p.meta.slug)}"><div class="t"><span>${esc(p.meta.title||p.meta.slug)}</span><time>${esc(p.meta.date||"")}</time></div><p>${esc(p.meta.summary||"")}</p></a>`).join(""):'<p class="empty">First post coming soon.</p>';
+// router
+const home=$("#home"),post=$("#post");
+function route(){const m=location.hash.match(/^#\/blog\/(.+)$/);
+if(m){const p=posts.find(x=>x.meta.slug===decodeURIComponent(m[1]));if(p){home.hidden=true;post.hidden=false;$("#pbody").innerHTML=md(p.body);document.title=(p.meta.title||"Post")+" — Alexis Rellon";scrollTo(0,0);return}}
+if(!post.hidden){post.hidden=true;home.hidden=false;document.title="Alexis John L. Rellon — QA Engineer & Full-Stack Developer";const id=location.hash.slice(1);const el=id&&document.getElementById(id);el?el.scrollIntoView():scrollTo(0,0)}}
+addEventListener("hashchange",route);route();reveal();
+})();
+</script>
+</body>
+</html>

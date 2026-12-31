@@ -1,0 +1,17 @@
+# tooling
+.agents/
+.claude/skills/
+skills-lock.json
+
+# private source material
+docs/
+shared/_source/
+shared/certs/
+shared/creative/originals/
+stages/04-build/output/variants/
+stages/05-review/output/screenshots/
+setup/
+
+# editor/OS
+.DS_Store
+Thumbs.db
